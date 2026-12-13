@@ -114,3 +114,12 @@ FR : Borner les octets de réponse avant JSON et les identités du garde de prod
 EN: Bound reply bytes before JSON parsing and identity sizes in the production Unreal guard.
 
 ES: Acotar bytes de respuesta antes de JSON y tamaños de identidad en guarda de producción Unreal.
+
+
+## Mise à jour / Update / Actualización
+
+Le garde C++ refuse les caractères de contrôle dans les identifiants avant de rapprocher les décisions.
+
+Reject control characters in decision identifiers and outcome policy values.
+
+Rechazar caracteres de control en identificadores de decisión y valores de resultados permitidos.

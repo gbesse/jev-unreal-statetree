@@ -46,5 +46,9 @@ int main()
     Input.RequestId.push_back('r'); assert(!JevStateTree::Validate(Input).empty());
     Input = Valid; Input.AllowedOutcomes.clear(); for (int I=0; I<256; ++I) Input.AllowedOutcomes.push_back("outcome-"+std::to_string(I)); assert(!JevStateTree::Validate(Input).empty());
     Input = Valid; Input.Model = std::string(4097,'m'); assert(!JevStateTree::Validate(Input).empty());
+    Input = Valid; Input.Outcome = std::string("attack\0other",12);
+    Input.AllowedOutcomes = {Input.Outcome}; assert(!JevStateTree::Validate(Input).empty());
+    Input = Valid; Input.RequestId = "request\ncontinued"; Input.ExpectedRequestId = Input.RequestId;
+    assert(!JevStateTree::Validate(Input).empty());
     std::cout << "Jev guard tests passed\n";
 }

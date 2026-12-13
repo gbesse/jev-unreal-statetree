@@ -26,7 +26,10 @@ struct GuardInput
 
 inline bool HasText(const std::string& Value)
 {
-    return std::any_of(Value.begin(), Value.end(), [](unsigned char Character) { return !std::isspace(Character); });
+    const auto HasControl = std::any_of(Value.begin(), Value.end(),
+        [](unsigned char Character) { return Character < 32 || Character == 127; });
+    return !HasControl && std::any_of(Value.begin(), Value.end(),
+        [](unsigned char Character) { return !std::isspace(Character); });
 }
 
 inline std::string Validate(const GuardInput& Input)
